@@ -36,17 +36,16 @@ const scenes = [
     gradient: "linear-gradient(135deg, #e8fff5 0%, #d0ffe8 50%, #e8f5ff 100%)",
     accent: "#00c896", accent2: "#80e8c8",
     title: "On se connaît pas encore tant.",
-    message: "Pis honnêtement c'est plate.",
-    message: "puis la majorte de nos convos sont des convos normaux t'vois ce que j'veux dire"
+    message: "Pis honnêtement c'est plate. Puis la majorité de nos convos sont des convos normaux t'vois ce que j'veux dire.",
     sub: "J'pense qu'on aurait des affaires à se dire. 🤷",
   },
   {
     id: 4, emoji: "✨",
-    gradient: "linear-gradient (135deg, #a64d6b 0%, #c8a9d7 50%, #a6c2b0 100%)",
+    gradient: "linear-gradient (135deg, #a64d6b 0%, #d885e3 50%, #a6c2b0 100%, #ff72ec 100%)",
     accent: "#ff6b9d", accent2: "#00c896",
     title: "Bon, j'suis pas là pour faire du small talk brff.",
-    message: "cest quand t'as pochaine game j'aimerais etre la actually.",
-    sub: "et j'aimerais qu'on discute IRL meme si jsuis pas trop bavard des fois azzz brf  👀",
+    message: "cest quand t'as pochaine game j'aimerais être là actually.",
+    sub: "et j'aimerais qu'on discute IRL même si j'suis pas très bavard des fois azzz brf  👀",
   }
 ]
 
