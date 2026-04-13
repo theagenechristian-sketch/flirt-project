@@ -41,7 +41,7 @@ const scenes = [
   },
   {
     id: 4, emoji: "✨",
-    gradient: "linear-gradient (135deg, #a64d6b 0%, #d885e3 50%, #a6c2b0 100%, #ff72ec 100%)",
+    gradient: "linear-gradient (135deg, #a64d6b 0%, #d885e3 50%, #ff70e2 100%, #ff72ec 100%)",
     accent: "#ff6b9d", accent2: "#00c896",
     title: "Bon, j'suis pas là pour faire du small talk brff.",
     message: "cest quand t'as pochaine game j'aimerais être là actually.",
@@ -94,7 +94,7 @@ export default function App() {
     try {
       await emailjs.send(EMAILJS_SERVICE, EMAILJS_TEMPLATE, {
         name: "Femme capable",
-        response: `${r.emoji} ${r.label}`,
+        message: `${r.emoji} ${r.label}`,
       }, EMAILJS_KEY)
     } catch (e) {
       console.log("Email error:", e)
