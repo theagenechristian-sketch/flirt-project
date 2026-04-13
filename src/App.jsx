@@ -1,47 +1,53 @@
 import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
+import emailjs from "@emailjs/browser"
+
+const EMAILJS_SERVICE = "service_y9p0v15"
+const EMAILJS_TEMPLATE = "template_m2v4jvk"
+const EMAILJS_KEY = "5WzrdNVopdu7ezx"
 
 const scenes = [
   {
-    id: 0,
-    emoji: "👑",
+    id: 0, emoji: "👑",
     gradient: "linear-gradient(135deg, #fff0f5 0%, #ffe8f0 50%, #ffd6e8 100%)",
-    accent: "#ff6b9d",
-    accent2: "#ffb3ce",
+    accent: "#ff6b9d", accent2: "#ffb3ce",
     title: "Femme capable.",
     message: "C'est comme ça que je t'appelle dans ma tête.",
     sub: "Pas tout le monde qui mérite ce titre-là, juste sayin'.",
   },
   {
-    id: 1,
-    emoji: "🌙",
+    id: 1, emoji: "🌙",
     gradient: "linear-gradient(135deg, #f0f0ff 0%, #e8e0ff 50%, #f5e8ff 100%)",
-    accent: "#9b6dff",
-    accent2: "#d4b3ff",
+    accent: "#9b6dff", accent2: "#d4b3ff",
     title: "On s'est vus genre 3 minutes.",
     message: "Pis là t'es encore dans ma tête.",
     sub: "C'est weird mais c'est honnête.",
   },
   {
-    id: 2,
-    emoji: "🔥",
+    id: 2, emoji: "🔥",
     gradient: "linear-gradient(135deg, #fff5e8 0%, #ffe8d0 50%, #ffd6b8 100%)",
-    accent: "#ff8c42",
-    accent2: "#ffb380",
+    accent: "#ff8c42", accent2: "#ffb380",
     title: "J'suis pas du genre à forcer.",
     message: "Mais j'serais pas contre qu'on se parle plus.",
     sub: "La balle est dans ton camp, femme capable. 👀",
   },
   {
-    id: 3,
-    emoji: "💫",
+    id: 3, emoji: "💫",
     gradient: "linear-gradient(135deg, #e8fff5 0%, #d0ffe8 50%, #e8f5ff 100%)",
-    accent: "#00c896",
-    accent2: "#80e8c8",
+    accent: "#00c896", accent2: "#80e8c8",
     title: "On se connaît pas encore tant.",
     message: "Pis honnêtement c'est plate.",
+    message: "puis la majorte de nos convos sont des convos normaux t'vois ce que j'veux dire"
     sub: "J'pense qu'on aurait des affaires à se dire. 🤷",
   },
+  {
+    id: 4, emoji: "✨",
+    gradient: "linear-gradient (135deg, #a64d6b 0%, #c8a9d7 50%, #a6c2b0 100%)",
+    accent: "#ff6b9d", accent2: "#00c896",
+    title: "Bon, j'suis pas là pour faire du small talk brff.",
+    message: "cest quand t'as pochaine game j'aimerais etre la actually.",
+    sub: "et j'aimerais qu'on discute IRL meme si jsuis pas trop bavard des fois azzz brf  👀",
+  }
 ]
 
 const responses = [
@@ -50,6 +56,13 @@ const responses = [
   { emoji: "👀", label: "On verra" },
   { emoji: "💀", label: "T'es sérieux là?" },
 ]
+
+const endings = {
+  "Intéressant...": { msg: "C'est tout ce que je voulais. 😏", emoji: "🔥" },
+  "C'est cute ça": { msg: "Bon. J'assume. 🤷", emoji: "🥰" },
+  "On verra": { msg: "J'attends. Prends ton temps femme capable.", emoji: "😌" },
+  "T'es sérieux là?": { msg: "100%. Sinon j'aurais pas codé tout ça lol.", emoji: "💀" },
+}
 
 const FloatingOrb = ({ color, delay, size, x, y }) => (
   <motion.div
@@ -67,6 +80,7 @@ export default function App() {
   const [step, setStep] = useState("intro")
   const [sceneIndex, setSceneIndex] = useState(0)
   const [selectedResponse, setSelectedResponse] = useState(null)
+  const [sending, setSending] = useState(false)
 
   const scene = scenes[sceneIndex]
 
@@ -75,8 +89,22 @@ export default function App() {
     else setStep("response")
   }
 
-  const handleResponse = (r) => { setSelectedResponse(r); setStep("end") }
+  const handleResponse = async (r) => {
+    setSelectedResponse(r)
+    setSending(true)
+    try {
+      await emailjs.send(EMAILJS_SERVICE, EMAILJS_TEMPLATE, {
+        name: "Femme capable",
+        response: `${r.emoji} ${r.label}`,
+      }, EMAILJS_KEY)
+    } catch (e) {
+      console.log("Email error:", e)
+    }
+    setSending(false)
+    setStep("end")
+  }
 
+  // ===== INTRO =====
   if (step === "intro") {
     return (
       <div style={{
@@ -99,12 +127,12 @@ export default function App() {
           <motion.div animate={{ rotate: [0, 8, -8, 0], scale: [1, 1.1, 1] }}
             transition={{ duration: 3, repeat: Infinity }}
             style={{ fontSize: "3.5rem", marginBottom: 20 }}>💌</motion.div>
-          <h1 style={{ fontFamily: "'Fredoka One', cursive", fontSize: "2rem", color: "#c24a7a", marginBottom: 12, lineHeight: 1.2 }}>
+          <h1 style={{ fontFamily: "'Fredoka One', cursive", fontSize: "2rem", color: "#c24a7a", marginBottom: 12 }}>
             Aye, c'est pour toi.
           </h1>
           <p style={{ color: "#a06080", fontSize: "1rem", lineHeight: 1.75, marginBottom: 36 }}>
-            jsp  trop comment dire certaines affaires bheinn
-            <br /><br /> j'ai codé ça. 🤷 juste for youuu okkk
+           jsp trop comment dire certaines affaires bheinn
+            <br /><br />Alors j'ai codé ça for youuuu 🤷
           </p>
           <motion.button whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}
             onClick={() => setStep("scenes")}
@@ -120,6 +148,7 @@ export default function App() {
     )
   }
 
+  // ===== SCÈNES =====
   if (step === "scenes") {
     return (
       <AnimatePresence mode="wait">
@@ -148,10 +177,10 @@ export default function App() {
               textAlign: "center", boxShadow: `0 16px 60px ${scene.accent}22`,
               border: "1.5px solid rgba(255,255,255,0.92)", position: "relative", zIndex: 5,
             }}>
-            <motion.div animate={{ y: [0, -10, 0] }} transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
+            <motion.div animate={{ y: [0, -10, 0] }} transition={{ duration: 2.5, repeat: Infinity }}
               style={{ fontSize: "3.5rem", marginBottom: 20 }}>{scene.emoji}</motion.div>
             <motion.h1 initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}
-              style={{ fontFamily: "'Fredoka One', cursive", fontSize: "2rem", color: "#4a2a3a", marginBottom: 16, lineHeight: 1.25 }}>
+              style={{ fontFamily: "'Fredoka One', cursive", fontSize: "2rem", color: "#4a2a3a", marginBottom: 16 }}>
               {scene.title}
             </motion.h1>
             <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }}
@@ -179,6 +208,7 @@ export default function App() {
     )
   }
 
+  // ===== RÉPONSE =====
   if (step === "response") {
     return (
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}
@@ -200,40 +230,41 @@ export default function App() {
           <motion.div animate={{ rotate: [0, 10, -10, 0] }} transition={{ duration: 2, repeat: Infinity }}
             style={{ fontSize: "3rem", marginBottom: 16 }}>🎤</motion.div>
           <h2 style={{ fontFamily: "'Fredoka One', cursive", fontSize: "1.8rem", color: "#5a3a6a", marginBottom: 8 }}>
-            Okk là c'est à ton tour.
+            Ok là c'est ton tour.
           </h2>
           <p style={{ color: "#9a7aaa", fontSize: "0.95rem", marginBottom: 32, lineHeight: 1.6 }}>
-            T'as lu tout ça. T'as forcément quelque chose à dire. 👀
+            T'as lu tout ça. T'as forcément quelque chose à dire. j'espere👀
           </p>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
             {responses.map((r, i) => (
-              <motion.button key={i} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.1 * i }} whileHover={{ scale: 1.05, y: -3 }} whileTap={{ scale: 0.96 }}
-                onClick={() => handleResponse(r)}
+              <motion.button key={i}
+                initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.1 * i }}
+                whileHover={{ scale: sending ? 1 : 1.05, y: sending ? 0 : -3 }}
+                whileTap={{ scale: 0.96 }}
+                onClick={() => !sending && handleResponse(r)}
                 style={{
                   padding: "18px 12px", background: "rgba(255,255,255,0.7)",
-                  border: "1.5px solid rgba(200,150,200,0.3)", borderRadius: 20, cursor: "pointer",
-                  fontFamily: "'Nunito', sans-serif", fontSize: "0.95rem", fontWeight: 700, color: "#6a4a7a",
+                  border: "1.5px solid rgba(200,150,200,0.3)", borderRadius: 20,
+                  cursor: sending ? "wait" : "pointer",
+                  fontFamily: "'Nunito', sans-serif", fontSize: "0.95rem",
+                  fontWeight: 700, color: "#6a4a7a",
                   display: "flex", flexDirection: "column", alignItems: "center", gap: 8,
-                  boxShadow: "0 4px 16px rgba(155,109,255,0.08)",
+                  opacity: sending ? 0.6 : 1,
                 }}>
                 <span style={{ fontSize: "1.8rem" }}>{r.emoji}</span>
                 {r.label}
               </motion.button>
             ))}
           </div>
+          {sending && <p style={{ marginTop: 16, color: "#b09ab8", fontSize: "0.85rem" }}>Envoi en cours... ✉️</p>}
         </motion.div>
       </motion.div>
     )
   }
 
+  // ===== FIN =====
   if (step === "end") {
-    const endings = {
-      "Intéressant...": { msg: "C'est tout ce que je voulais. 😏", emoji: "🔥" },
-      "C'est cute ça": { msg: "Bon. J'assume. 🤷", emoji: "🥰" },
-      "On verra": { msg: "J'attends. Prends ton temps femme capable.", emoji: "😌" },
-      "T'es sérieux là?": { msg: "100%. Sinon j'aurais pas codé tout ça lol.", emoji: "💀" },
-    }
     const ending = endings[selectedResponse?.label] || { msg: "Merci d'avoir lu.", emoji: "✨" }
     return (
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}
